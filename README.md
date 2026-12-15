@@ -1,41 +1,85 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Object Migration · 按指定方向扩展画布并生成重绘遮罩"></h1>
+# Object Migration
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/073-ttp-template.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-按指定方向扩展画布并生成对应遮罩，为主体迁移或扩图准备可编辑区域。文本工具还能按模板把三段描述组合成一条提示词。
+## 简介
 
-## 使用示例
+按指定方向扩展画布并生成对应遮罩，为主体迁移或扩图准备可编辑区域。
 
-![输入待扩展图像 → 设定四周扩展范围 → 选择边缘填充方式 → 将扩展图和遮罩送入重绘](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 画布四边的扩展量可独立设置
+- 可选择边缘填充方式及透明通道处理规则
+- 同时输出扩展图像与对应的重绘遮罩
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [TTP\_Expand\_And\_Mask](#node-1) · `fill_mode`  
+  `duplicate` · `white`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 2 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>扩展画布并生成重绘遮罩</summary>
+
+为主体移动或扩图预留空间时，分别设置画布四边的扩展量，再选择边缘填充方式。将扩展后的图像和配套遮罩一起送入重绘流程。
+
+相关节点　[TTP\_Expand\_And\_Mask](#node-1)
+
+![扩展画布并生成重绘遮罩](docs-cn/art/workflow.svg)
+
+![TTP_Expand_And_Mask 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>按模板连接三段文字</summary>
+
+按模板中的占位符顺序插入三段文字，用竖线分隔相邻字段。
+
+示例节点　[TTP\_text\_mix](#node-2)
+
+![按模板连接三段文字](docs-cn/art/node-002.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[按模板连接三段文字 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/073-ttp-template.json)
+
+预览文本应包含 `sun|sky|sea`。
+
+[用参考图迁移手办造型 · JSON](workflow/3D_Figures_transfer_workflow_v1.json) · [将参考服装款式迁移到人物图 · JSON](workflow/cloth_style_Migration_v2.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.5**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-object-migration-offline@1.0.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **TTP\_Expand\_And\_Mask**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `TTP_Expand_And_Mask`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [TTP\_Expand\_And\_Mask](#node-1) | `TTP_Expand_And_Mask` | 3 / 8 | `IMAGE` · `MASK` |
-| [TTP\_text\_mix](#node-2) | `TTP_text_mix` | 4 / 0 | `STRING` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### TTP\_Expand\_And\_Mask
+<details>
+<summary>TTP_Expand_And_Mask</summary>
 
 工作流标识 `TTP_Expand_And_Mask`　·　菜单 `TTP/Image`
 
@@ -57,9 +101,12 @@ comfy node install comfyui-object-migration-offline@1.0.5 --mode local --no-deps
 | 输出 1 | `EXPANDED_IMAGE` | `IMAGE` | 图像批次 |
 | 输出 2 | `MASK` | `MASK` | 遮罩 |
 
+</details>
+
 <a name="node-2"></a>
 
-### TTP\_text\_mix
+<details>
+<summary>TTP_text_mix</summary>
 
 工作流标识 `TTP_text_mix`　·　菜单 `TTP/text`
 
@@ -76,13 +123,13 @@ comfy node install comfyui-object-migration-offline@1.0.5 --mode local --no-deps
 | 输出 3 | `text3` | `STRING` | 文本 |
 | 输出 4 | `final_text` | `STRING` | 文本 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
